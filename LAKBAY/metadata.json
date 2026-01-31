@@ -1,0 +1,7 @@
+{
+  "name": "Lakbay Rizal",
+  "description": "A mobile-first tour and navigation system focused on Antipolo and Angono, featuring an AI Chat Planner and OpenStreetMap visualization.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

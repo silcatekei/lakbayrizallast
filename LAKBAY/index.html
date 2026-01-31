@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lakbay Rizal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8fafc;
+        overflow: hidden;
+      }
+      /* Custom scrollbar for a cleaner mobile look */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      /* Leaflet custom styles */
+      .leaflet-container {
+        width: 100%;
+        height: 100%;
+        font-family: inherit;
+        z-index: 1;
+      }
+      .user-location-marker {
+        background: #3b82f6;
+        border: 2px solid white;
+        border-radius: 50%;
+        width: 14px;
+        height: 14px;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+        position: relative;
+      }
+      .user-location-marker::after {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        border-radius: 50%;
+        background: rgba(59, 130, 246, 0.4);
+        animation: pulse 2s infinite;
+      }
+      
+      /* Selected marker animation */
+      .marker-selected-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 4px solid #3b82f6;
+        animation: ring-pulse 1.5s infinite;
+        pointer-events: none;
+      }
+
+      /* Entrance animation for pins */
+      @keyframes marker-entrance {
+        0% { transform: translateY(-30px) scale(0.5); opacity: 0; }
+        60% { transform: translateY(5px) scale(1.05); opacity: 1; }
+        80% { transform: translateY(-2px) scale(0.98); }
+        100% { transform: translateY(0) scale(1); opacity: 1; }
+      }
+      .marker-entrance {
+        animation: marker-entrance 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+      }
+
+      /* Attention grabbing ping animation */
+      @keyframes marker-ping {
+        0% { transform: scale(1); }
+        30% { transform: scale(1.8); }
+        50% { transform: scale(1.4); }
+        70% { transform: scale(1.7); }
+        100% { transform: scale(1.3); }
+      }
+      .marker-ping {
+        animation: marker-ping 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      /* Polished Info Sheet Entrance */
+      @keyframes sheet-entrance {
+        0% { transform: translateY(24px) scale(0.95); opacity: 0; }
+        100% { transform: translateY(0) scale(1); opacity: 1; }
+      }
+      .sheet-entrance {
+        animation: sheet-entrance 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(1); opacity: 0.8; }
+        100% { transform: scale(3); opacity: 0; }
+      }
+      @keyframes ring-pulse {
+        0% { transform: scale(0.95); opacity: 1; border-width: 4px; }
+        100% { transform: scale(1.6); opacity: 0; border-width: 1px; }
+      }
+      @keyframes bounce {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-5px); }
+      }
+
+      /* Transitions */
+      .view-transition {
+        transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      
+      .custom-div-icon {
+        background: none;
+        border: none;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
